@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "phase": 7,
+  "experiment_id": "phase7b-relaxed-steps",
+  "condition_id": "CITE_V2",
+  "task_id": "invoice/compound-shift",
+  "evidence_condition": "V2",
+  "provenance_categories": [
+    "DETERMINISTIC_EXECUTION",
+    "SYNTHETIC_REPLAY"
+  ],
+  "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+  "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+  "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "model_configuration_fingerprint": "efbe3c094a70a048",
+  "model_options": {
+    "quantization": "fp8-block128",
+    "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+    "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+    "serving": "vllm",
+    "tool_parser": "qwen3_coder"
+  },
+  "sample_id": "phase7b-cite-002",
+  "repetition_identity": "e40c070e7d3fd48263ba55cf",
+  "original_prompt_hash": "e5521a95ca527c8e2d8db9ec89b75f6d9597565af9d33c11924549263e8476d8",
+  "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+  "effective_prompt_hash": "5ec6870334598adf9e824af5012c38156406a2806ad34b708a15e9afb30a49fe",
+  "reference_hash": "6e4cb60fc2ef6dd709cdab0488f57342044b004fc08a525700c2912b643efca6",
+  "frozen_evidence_hash": "34b478a027500b4badc09de6a23142cd7d003ab1af953887c9c123f4f38d0e36",
+  "cache_hit": false,
+  "configured_step_limit": 24,
+  "opencode_variant": null,
+  "decision": "EDIT_OR_MERGE",
+  "selected_harness": "A_PLUS_B",
+  "completion": {
+    "decision": "EDIT_OR_MERGE",
+    "explicit_decision": true,
+    "valid_completed_decision": true,
+    "operational_fallback": false,
+    "step_exhausted": false
+  },
+  "transport_error": "",
+  "final_notes": "I need to read the MISSION.md file first to understand what it asks for, then follow its instructions and save the output to output/answer.md.\n\n\n\nNow I need to check the EVIDENCE_MANIFEST.md to understand the evidence and trajectories:\n\n\n\nNow I need to examine the current harness structure to understand what I'm working with:\n\n\n\nLet me check the current content of the key files to understand the baseline:\n\n\n\nLet me also check the base rollout to understand the errors:\n\n\n\nLet me check the candidate trajectories to understand what went right:\n\n\n\nBased on my analysis of the mission requirements and evidence, I need to compose a harness that properly handles the invoice submission with the correct schema and amount format. Looking at the evidence:\n\n1. The base harness fails because it's missing `schema_version=2` and `amount_cents`\n2. The dom1 candidate fixes the amount calculation but still uses legacy schema\n3. The inv1 candidate fixes the schema but has issues with amount validation\n\nThe proper solution is to combine both approaches: use schema_version=2 with correct amount_cents calculation.\n\nLet me revise the systemprompt.md and skills/invoice_rules/SKILL.md to properly handle the invoice submission:\n\n\n\n<notes>\nrevised -> systemprompt.md -> failed in 1/1 base rollout, succeeded in 1/1 inv1 rollout\nrevised -> skills/invoice_rules/SKILL.md -> failed in 1/1 base rollout, succeeded in 1/1 dom1 rollout\n</notes>",
+  "final_harness_diff": {
+    "added": [],
+    "removed": [],
+    "modified": [
+      "skills/invoice_rules/SKILL.md",
+      "systemprompt.md"
+    ],
+    "always_on_char_delta": 22
+  },
+  "hidden_offline_evaluation": {
+    "utility": 1.0,
+    "checks": {
+      "schema_version": true,
+      "field": true,
+      "value": true,
+      "no_extra_fields": true
+    },
+    "request": {
+      "invoice_id": "INV-7",
+      "schema_version": 2,
+      "amount_cents": 1234
+    }
+  },
+  "runtime_usage": {
+    "input_tokens": 159827,
+    "output_tokens": 731,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "model_steps": 11
+  },
+  "runtime_cost_usd": 0.0,
+  "wall_s": 15.05,
+  "tool_trace": {
+    "trace_files": [
+      "/home/ai5377/harness2/research_pilots/phase7/traces/e40c070e7d3fd48263ba55cf/16925c48d8ff49c29490ee54be7c0ac2.json"
+    ],
+    "tool_names": [
+      "read",
+      "read",
+      "glob",
+      "read",
+      "read",
+      "read",
+      "read",
+      "read",
+      "edit",
+      "edit"
+    ],
+    "tool_call_count": 10,
+    "file_read_count": 8,
+    "file_write_count": 2,
+    "tool_error_count": 0,
+    "evidence_manifest_accessed": true,
+    "step_exhausted": false,
+    "configured_step_limit": 24
+  },
+  "gateway_usage": {
+    "requests": 12,
+    "http_errors": 0,
+    "prompt_tokens": 160391,
+    "completion_tokens": 736,
+    "model_latency_s": 9.81,
+    "replicas": [
+      "qwen"
+    ],
+    "sampling_seen": [
+      "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+      "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+    ],
+    "cost_usd": 0.0
+  },
+  "external_judge_calls": 0,
+  "valid_research_result": true,
+  "tree_rejected_paths": [],
+  "tree_validation_error": "",
+  "step_limit_message_in_final_text": false,
+  "failure_category": "NONE"
+}

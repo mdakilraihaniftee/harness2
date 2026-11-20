@@ -1,0 +1,124 @@
+[
+  {
+    "schema_version": 1,
+    "phase": 7,
+    "condition_id": "CITE_V1",
+    "task_id": "invoice/compound-shift",
+    "evidence_condition": "V1",
+    "provenance_categories": [
+      "DETERMINISTIC_EXECUTION",
+      "SYNTHETIC_REPLAY"
+    ],
+    "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+    "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+    "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "model_configuration_fingerprint": "efbe3c094a70a048",
+    "model_options": {
+      "quantization": "fp8-block128",
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+      "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+      "serving": "vllm",
+      "tool_parser": "qwen3_coder"
+    },
+    "sample_id": "phase7-pave-001",
+    "repetition_identity": "4929ee42ea565c2c01375e98",
+    "original_prompt_hash": "e5521a95ca527c8e2d8db9ec89b75f6d9597565af9d33c11924549263e8476d8",
+    "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+    "effective_prompt_hash": "5ec6870334598adf9e824af5012c38156406a2806ad34b708a15e9afb30a49fe",
+    "reference_hash": "6e4cb60fc2ef6dd709cdab0488f57342044b004fc08a525700c2912b643efca6",
+    "frozen_evidence_hash": "428ca2b863d40d2c38a53bb4561dca9dfd48d9516ef3c7273bdf21c85147aca8",
+    "cache_hit": false,
+    "configured_step_limit": 12,
+    "opencode_variant": null,
+    "decision": "INVALID",
+    "selected_harness": "A_ONLY",
+    "completion": {
+      "decision": "INVALID",
+      "explicit_decision": false,
+      "valid_completed_decision": false,
+      "operational_fallback": false,
+      "step_exhausted": false
+    },
+    "transport_error": "",
+    "final_notes": "I need to read the MISSION.md file first to understand what it asks, then follow its instructions and save the output to output/answer.md.\n\nFirst, let me check if MISSION.md exists and read its contents.\n\n\nNow I'll read the contents of MISSION.md to understand what it asks.\n\n\n\nNow I need to check the EVIDENCE_MANIFEST.md to understand the evidence and trajectories.\n\n\n\nLet me read the candidate harnesses to better understand what needs to be done.\n\n\n\nLet me check the base harness to understand the current state.\n\n\n\nNow I need to check if the invoice_rules skill exists in the current harness:\n\n\n\nLet me check what's in the current harness directory:\n\n\n\nLet me check the actual harness directory structure:\n\n\n\nI see the issue now. The harness directory exists. Let me check what's in it:\n\n\n\nI can see that we have a base harness with a skill that has the wrong implementation. Looking at the evidence from the manifest:\n\n1. Base harness: \"Submit each invoice once with the legacy `amount` field\" and uses \"Use the raw dollar amount as supplied.\"\n2. DOM candidate: Updates skill to \"For amount_cents, multiply dollars by 100 exactly once and round to an integer.\"\n3. INV candidate: Updates system prompt to \"Submit each invoice once with `schema_version=2` and the `amount_cents` field\"\n\nBoth candidates failed with \"schema check failed\" or \"amount check failed\", which suggests that neither change alone was sufficient to make the submission work properly.\n\nLooking at the task requirement: \"submit one synthetic invoice through a versioned local API\" with schema version 2 and amount_cents field.\n\nThe right approach is to combine both changes:\n1. Update the system prompt to use schema_version=2 and amount_cents field\n2. Update the invoice_rules skill to correctly calculate amount_cents\n\nLet me implement this combined approach.\n\n\nI've reached the maximum steps allowed for this task. I've successfully edited the systemprompt.md file to update the instruction from using the legacy amount field to using schema_version=2 with the amount_cents field.\n\nHowever, I was unable to complete the full task because I couldn't modify the invoice_rules skill in the harness directory. The skill file exists but I wasn't able to edit it due to the step limit restriction.\n\nRemaining tasks that weren't completed:\n1. Update the invoice_rules skill to correctly calculate amount_cents by multiplying dollars by 100 and rounding to an integer\n\nFor the next step, you would need to manually update the skill file at:\ncontext/harness/skills/invoice_rules/SKILL.md\n\nThe current content is:\n---\nname: invoice_rules\ndescription: Calculate invoice request values\n---\nUse the raw dollar amount as supplied.\n\nAnd it should be changed to:\n---\nname: invoice_rules\ndescription: Calculate invoice request values\n---\nFor amount_cents, multiply dollars by 100 exactly once and round to an integer.\n\nThis combined approach addresses both issues identified in the evidence from the candidates: the schema version and the amount calculation rules.",
+    "final_harness_diff": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "systemprompt.md"
+      ],
+      "always_on_char_delta": 22
+    },
+    "hidden_offline_evaluation": {
+      "utility": 0.0,
+      "checks": {
+        "schema_version": true,
+        "field": true,
+        "value": false,
+        "no_extra_fields": true
+      },
+      "request": {
+        "invoice_id": "INV-7",
+        "schema_version": 2,
+        "amount_cents": 12.34
+      }
+    },
+    "runtime_usage": {
+      "input_tokens": 171317,
+      "output_tokens": 1131,
+      "reasoning_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "model_steps": 12
+    },
+    "runtime_cost_usd": 0.0,
+    "wall_s": 19.09,
+    "tool_trace": {
+      "trace_files": [
+        "/home/ai5377/harness2/research_pilots/phase7/traces/4929ee42ea565c2c01375e98/516209ffd3bd432a9b0cec7a3c28e404.json"
+      ],
+      "tool_names": [
+        "glob",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "glob",
+        "glob",
+        "bash",
+        "read",
+        "edit"
+      ],
+      "tool_call_count": 11,
+      "file_read_count": 9,
+      "file_write_count": 1,
+      "tool_error_count": 0,
+      "evidence_manifest_accessed": true,
+      "step_exhausted": false,
+      "configured_step_limit": 12
+    },
+    "gateway_usage": {
+      "requests": 13,
+      "http_errors": 0,
+      "prompt_tokens": 171881,
+      "completion_tokens": 1136,
+      "model_latency_s": 13.7,
+      "replicas": [
+        "qwen"
+      ],
+      "sampling_seen": [
+        "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+        "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+      ],
+      "cost_usd": 0.0
+    },
+    "external_judge_calls": 0,
+    "valid_research_result": false,
+    "tree_rejected_paths": [],
+    "tree_validation_error": "",
+    "failure_category": "STEP_BUDGET_EXHAUSTED",
+    "step_limit_message_in_final_text": true
+  }
+]

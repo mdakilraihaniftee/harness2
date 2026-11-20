@@ -1,0 +1,23 @@
+{
+  "started_at_utc": "2026-11-20T07:43:01.452695+00:00",
+  "workspace": "/tmp/harness2-prop-_i4s3fa0",
+  "raw_event_log": "/home/ai5377/harness2/research_pilots/phase7/traces/6992a85e206b938300b93549/7062b6383c284cbe8dcd4c9149492c05.events.jsonl",
+  "usage_events": [
+    {
+      "tokens": {
+        "total": 10217,
+        "input": 10175,
+        "output": 42,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost_usd": 0
+    }
+  ],
+  "tool_events": [],
+  "exit_code": 0,
+  "wall_s": 5.881
+}

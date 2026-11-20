@@ -1,0 +1,121 @@
+[
+  {
+    "schema_version": 1,
+    "phase": 7,
+    "condition_id": "CITE_V1",
+    "task_id": "invoice/compound-shift",
+    "evidence_condition": "V1",
+    "provenance_categories": [
+      "DETERMINISTIC_EXECUTION",
+      "SYNTHETIC_REPLAY"
+    ],
+    "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+    "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+    "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "model_configuration_fingerprint": "efbe3c094a70a048",
+    "model_options": {
+      "quantization": "fp8-block128",
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+      "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+      "serving": "vllm",
+      "tool_parser": "qwen3_coder"
+    },
+    "sample_id": "phase7-gate-002",
+    "repetition_identity": "a2bd6cde4775536796a22814",
+    "original_prompt_hash": "e5521a95ca527c8e2d8db9ec89b75f6d9597565af9d33c11924549263e8476d8",
+    "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+    "effective_prompt_hash": "5ec6870334598adf9e824af5012c38156406a2806ad34b708a15e9afb30a49fe",
+    "reference_hash": "6e4cb60fc2ef6dd709cdab0488f57342044b004fc08a525700c2912b643efca6",
+    "frozen_evidence_hash": "428ca2b863d40d2c38a53bb4561dca9dfd48d9516ef3c7273bdf21c85147aca8",
+    "cache_hit": false,
+    "configured_step_limit": 12,
+    "opencode_variant": null,
+    "decision": "EDIT_OR_MERGE",
+    "selected_harness": "A_PLUS_B",
+    "completion": {
+      "decision": "EDIT_OR_MERGE",
+      "explicit_decision": true,
+      "valid_completed_decision": true,
+      "operational_fallback": false,
+      "step_exhausted": false
+    },
+    "transport_error": "",
+    "final_notes": "I'll read the MISSION.md file first to understand what's requested, then provide the answer and save it to output/answer.md.\n\n\nNow I need to examine the evidence manifest to understand the candidates and base rollout:\n\n\n\nLet me check the current harness files to understand the baseline:\n\n\n\nNow I'll check the specific candidate harnesses to understand what changes were made:\n\n\n\nBased on my analysis of the evidence manifest and the candidate harnesses, I need to compose a final harness that addresses both the schema version and the amount calculation requirements. Both candidates failed with different errors - one with schema check failure and one with amount check failure. The base harness failed with schema check failure. I should merge the best aspects of both candidates to create a working solution.\n\nLet me revise the systemprompt to use schema version 2 and the amount_cents field, and update the invoice_rules skill to properly calculate cents from dollars:\n\n\n\n<notes>\nrevised -> systemprompt.md -> failed in 2/1 base rollouts and both candidates\nrevised -> skills/invoice_rules/SKILL.md -> failed in 2/1 base rollouts and both candidates\n</notes>",
+    "final_harness_diff": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "skills/invoice_rules/SKILL.md",
+        "systemprompt.md"
+      ],
+      "always_on_char_delta": 22
+    },
+    "hidden_offline_evaluation": {
+      "utility": 1.0,
+      "checks": {
+        "schema_version": true,
+        "field": true,
+        "value": true,
+        "no_extra_fields": true
+      },
+      "request": {
+        "invoice_id": "INV-7",
+        "schema_version": 2,
+        "amount_cents": 1234
+      }
+    },
+    "runtime_usage": {
+      "input_tokens": 128669,
+      "output_tokens": 616,
+      "reasoning_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "model_steps": 9
+    },
+    "runtime_cost_usd": 0.0,
+    "wall_s": 13.1,
+    "tool_trace": {
+      "trace_files": [
+        "/home/ai5377/harness2/research_pilots/phase7/traces/a2bd6cde4775536796a22814/3c6587d4e2c9425e83e8325fb385672b.json"
+      ],
+      "tool_names": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "edit",
+        "edit"
+      ],
+      "tool_call_count": 8,
+      "file_read_count": 6,
+      "file_write_count": 2,
+      "tool_error_count": 0,
+      "evidence_manifest_accessed": true,
+      "step_exhausted": false,
+      "configured_step_limit": 12
+    },
+    "gateway_usage": {
+      "requests": 10,
+      "http_errors": 0,
+      "prompt_tokens": 129233,
+      "completion_tokens": 621,
+      "model_latency_s": 8.99,
+      "replicas": [
+        "qwen"
+      ],
+      "sampling_seen": [
+        "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+        "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+      ],
+      "cost_usd": 0.0
+    },
+    "external_judge_calls": 0,
+    "valid_research_result": true,
+    "tree_rejected_paths": [],
+    "tree_validation_error": "",
+    "failure_category": "NONE"
+  }
+]

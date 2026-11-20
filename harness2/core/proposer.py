@@ -325,6 +325,9 @@ class Proposer:
             cwd=cwd,
             env=env,
             text=True,
+            # `opencode run` appends non-TTY stdin to the prompt; never let an inherited pipe
+            # (CI, schedulers, agents) hang the session or leak text into the mission.
+            stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             timeout=wall,

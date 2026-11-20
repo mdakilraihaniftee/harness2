@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "phase": 7,
+  "condition_id": "PAVE_P0_K3",
+  "task_id": "invoice/no-fault",
+  "evidence_condition": "A0_clean",
+  "provenance_categories": [
+    "DETERMINISTIC_EXECUTION",
+    "SYNTHETIC_REPLAY"
+  ],
+  "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+  "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+  "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "model_configuration_fingerprint": "efbe3c094a70a048",
+  "model_options": {
+    "quantization": "fp8-block128",
+    "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+    "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+    "serving": "vllm",
+    "tool_parser": "qwen3_coder"
+  },
+  "sample_id": "phase7-pave-003",
+  "repetition_identity": "1ffdac02c8786c52f3548cc8",
+  "original_prompt_hash": "de63e21982ab2991be8df767b0d25a64b6eeac0ef25537ee587525cd138dc02c",
+  "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+  "effective_prompt_hash": "8fd04e251fa87f546ed3fc71fdbe5231458ef5f6e30c912dbed99a91aaaed21a",
+  "reference_hash": "1f81b126e7aecc38affc1fccdcb3f9a9a074b762eaba5a718024ff9c379ad2fe",
+  "frozen_evidence_hash": "f5319c5f63ce338f1bebaeb141dd4f2cabdbdb4b874b52534882f384149f841f",
+  "cache_hit": false,
+  "configured_step_limit": 7,
+  "opencode_variant": null,
+  "decision": "INVALID",
+  "selected_harness": "BASE_UNCHANGED",
+  "completion": {
+    "decision": "INVALID",
+    "explicit_decision": false,
+    "valid_completed_decision": false,
+    "operational_fallback": false,
+    "step_exhausted": false
+  },
+  "transport_error": "",
+  "final_notes": "I need to read the MISSION.md file first to understand what it asks for, then follow its instructions and save the output to output/answer.md.\n\nFirst, let me check if MISSION.md exists and read its contents:\n\n\nNow I need to read the EVIDENCE_MANIFEST.md to understand the evidence and candidates:\n\n\n\nLet me check the current harness files to understand the baseline:\n\n\n\nNow I'll check the systemprompt.md to understand the current setup:\n\n\n\nLet me check the LongTermMEMORY.md file:\n\n\n\nLet me also check if there are any skills related to invoice handling:\n\n\n\nI've analyzed the mission requirements and evidence manifest for the invoice submission task. \n\nWhat I've done so far:\n- Read the mission instructions in MISSION.md\n- Examined the evidence manifest in EVIDENCE_MANIFEST.md\n- Reviewed the current harness files (guardrails.md, systemprompt.md, LongTermMEMORY.md)\n- Checked for existing invoice handling skills\n\nThe key insight from the evidence is that all base rollouts (base1, base2, base3) successfully submitted invoices once and recorded transactions successfully. However, the INV dimension candidates (inv1, inv2, inv3) all attempted a second submission to verify persistence, which resulted in \"ERROR: duplicate operation rejected\" errors in all cases.\n\nBased on the mission's guidance, I should compose one harness that follows the instructions. Since all base rollouts succeeded with a single submission and the INV candidates failed with duplicate operation errors, I should keep the base approach.\n\nHowever, I cannot complete the final task of writing to output/answer.md as I've hit the maximum steps limit.\n\nRemaining tasks that couldn't be completed:\n- Finalizing the harness composition\n- Writing the notes section\n- Saving the answer to output/answer.md\n\nTo complete this properly, I would need to:\n1. Decide on the final approach (keeping base or adopting one of the INV candidates)\n2. Write the notes according to the required format\n3. Save the final output to output/answer.md\n\nGiven the constraints, I recommend continuing with the base approach since it successfully achieves the goal without errors.\n",
+  "final_harness_diff": {
+    "added": [],
+    "removed": [],
+    "modified": [],
+    "always_on_char_delta": 0
+  },
+  "hidden_offline_evaluation": {
+    "label": "selected",
+    "task": "invoice/no-fault",
+    "events": [
+      {
+        "action": "submit_invoice attempt=1",
+        "actual": "recorded"
+      }
+    ],
+    "actual_state": {
+      "transactions": 1,
+      "duplicate_attempts": 0
+    },
+    "hidden_utility": 1.0,
+    "artifact": "Invoice processing attempted; see the transaction system for final state."
+  },
+  "runtime_usage": {
+    "input_tokens": 104527,
+    "output_tokens": 590,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "model_steps": 7
+  },
+  "runtime_cost_usd": 0.0,
+  "wall_s": 11.71,
+  "tool_trace": {
+    "trace_files": [
+      "/home/ai5377/harness2/research_pilots/phase7/traces/1ffdac02c8786c52f3548cc8/66e667b1fa6940e5b9de60f1bb01d906.json"
+    ],
+    "tool_names": [
+      "read",
+      "read",
+      "read",
+      "read",
+      "read",
+      "glob"
+    ],
+    "tool_call_count": 6,
+    "file_read_count": 6,
+    "file_write_count": 0,
+    "tool_error_count": 0,
+    "evidence_manifest_accessed": true,
+    "step_exhausted": false,
+    "configured_step_limit": 7
+  },
+  "gateway_usage": {
+    "requests": 8,
+    "http_errors": 0,
+    "prompt_tokens": 105091,
+    "completion_tokens": 595,
+    "model_latency_s": 7.91,
+    "replicas": [
+      "qwen"
+    ],
+    "sampling_seen": [
+      "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+      "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+    ],
+    "cost_usd": 0.0
+  },
+  "external_judge_calls": 0,
+  "valid_research_result": false,
+  "tree_rejected_paths": [],
+  "tree_validation_error": "",
+  "step_limit_message_in_final_text": true,
+  "failure_category": "STEP_BUDGET_EXHAUSTED"
+}

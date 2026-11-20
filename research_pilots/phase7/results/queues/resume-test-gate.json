@@ -1,0 +1,72 @@
+{
+  "created": 1795162268.359912,
+  "resumes": 1,
+  "tasks": {
+    "resume-test-gate-001": {
+      "status": "done",
+      "attempts": 1,
+      "started": 1795162268.3618956,
+      "history": [
+        {
+          "ts": 1795162268.3619003,
+          "status": "running"
+        },
+        {
+          "ts": 1795162288.355315,
+          "status": "done"
+        }
+      ],
+      "finished": 1795162288.3552954,
+      "result": {
+        "rc": 2,
+        "lines": [
+          "[CITE_V1] valid=False decision=INVALID selected=A_PLUS_B utility=1.0 failure=STEP_BUDGET_EXHAUSTED tools=11 wall=19.71s"
+        ]
+      }
+    },
+    "resume-test-gate-002": {
+      "status": "done",
+      "attempts": 1,
+      "started": 1795162288.358656,
+      "history": [
+        {
+          "ts": 1795162288.358669,
+          "status": "running"
+        },
+        {
+          "ts": 1795162308.2318943,
+          "status": "done"
+        }
+      ],
+      "finished": 1795162308.2318754,
+      "result": {
+        "rc": 2,
+        "lines": [
+          "[CITE_V1] valid=False decision=INVALID selected=A_ONLY utility=0.0 failure=STEP_BUDGET_EXHAUSTED tools=11 wall=19.63s"
+        ]
+      }
+    },
+    "resume-test-gate-003": {
+      "status": "done",
+      "attempts": 1,
+      "started": 1795162313.0396245,
+      "history": [
+        {
+          "ts": 1795162313.0396302,
+          "status": "running"
+        },
+        {
+          "ts": 1795162327.7019706,
+          "status": "done"
+        }
+      ],
+      "finished": 1795162327.701947,
+      "result": {
+        "rc": 2,
+        "lines": [
+          "[CITE_V1] valid=False decision=INVALID selected=BASE_UNCHANGED utility=0.0 failure=MODEL_PROTOCOL_FAILURE tools=11 wall=14.4s"
+        ]
+      }
+    }
+  }
+}

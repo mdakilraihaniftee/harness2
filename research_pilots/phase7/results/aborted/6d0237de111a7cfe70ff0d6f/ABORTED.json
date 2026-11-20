@@ -1,0 +1,1 @@
+{"sample_id":"phase7-gate-001","condition_id":"CITE_V1","status":"ABORTED_INFRASTRUCTURE","reason":"opencode run blocked reading an inherited non-TTY stdin before its first model request (0 gateway requests in 10 min); fixed by stdin=DEVNULL in sandbox.py and proposer.py; not a model outcome"}

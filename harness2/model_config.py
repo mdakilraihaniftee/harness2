@@ -31,18 +31,25 @@ PROVIDER_ALIASES = {
     "vertex": "google-vertex",
     "google_vertex": "google-vertex",
     "open-router": "openrouter",
+    "local": "local-qwen",
+    "local_qwen": "local-qwen",
 }
-PROVIDERS = ("openai", "openrouter", "google-vertex", "anthropic", "custom")
+PROVIDERS = ("openai", "openrouter", "google-vertex", "anthropic", "custom", "local-qwen")
+LOCAL_PROVIDER = "local-qwen"
 DEFAULT_CREDENTIAL_ENV = {
     "openai": "OPENAI_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
     "anthropic": "ANTHROPIC_API_KEY",
     "custom": "HARNESS2_CUSTOM_API_KEY",
     "google-vertex": None,
+    # The self-hosted endpoint uses a per-server local token (never a paid credential); it is
+    # passed as LOCAL_QWEN_API_KEY and deliberately excluded from the model fingerprint.
+    "local-qwen": None,
 }
 DEFAULT_BASE_URL_ENV = {
     "openai": "OPENAI_BASE_URL",
     "custom": "HARNESS2_CUSTOM_BASE_URL",
+    "local-qwen": "LOCAL_QWEN_BASE_URL",
 }
 
 # These values are removed before a provider-specific subprocess environment is built.
@@ -135,6 +142,8 @@ class ModelSpec:
 
     def runtime_id(self, harness: str) -> str:
         """Identifier handed to the actual runtime, not merely recorded in metadata."""
+        if harness == "opencode" and self.provider == LOCAL_PROVIDER:
+            return f"{LOCAL_PROVIDER}/{self.model_id}"
         if harness == "opencode":
             # OpenCode custom OpenAI-compatible routes use its OpenAI provider with a scoped URL.
             return f"openai/{self.model_id}" if self.provider == "custom" else self.ref
@@ -146,7 +155,11 @@ class ModelSpec:
         return {
             "provider": self.provider,
             "model_id": self.model_id,
-            "base_url_identity": _endpoint_identity(self.base_url),
+            # A local endpoint's port/host is deployment detail, not an experimental condition;
+            # the pinned revision/quantization in ``options`` are.
+            "base_url_identity": (
+                "local" if self.provider == LOCAL_PROVIDER else _endpoint_identity(self.base_url)
+            ),
             "credential_env": self.credential_env,
             "options": dict(self.options),
         }
@@ -262,6 +275,9 @@ def _spec_from_value(
     if raw_options and not isinstance(raw_options, dict):
         raise config.ConfigError(f"profile {role}_options must be a table")
     options = {str(k): str(v) for k, v in raw_options.items()}
+    if provider_name == LOCAL_PROVIDER:
+        base_url = base_url or env.get("LOCAL_QWEN_BASE_URL") or "http://127.0.0.1:8000/v1"
+        options.update(_local_model_options(value.split("/", 1)[1], env))
     if provider_name == "google-vertex":
         options.setdefault("project", env.get("GOOGLE_CLOUD_PROJECT") or config.VERTEX_PROJECT)
         options.setdefault("location", env.get("GOOGLE_CLOUD_LOCATION") or config.VERTEX_REGION)
@@ -270,6 +286,30 @@ def _spec_from_value(
         base_url=str(base_url) if base_url else None,
         credential_env=str(credential_env) if credential_env else None,
         options=options,
+    )
+
+
+def _local_model_options(served_name: str, env: Mapping[str, str]) -> dict[str, str]:
+    """Pinned identity of a local model; enters the fingerprint so different revisions,
+    quantizations or context limits never share run directories or proposer caches."""
+    from .local import catalog
+
+    entry = catalog.by_served_name(served_name)
+    out = {"serving": "vllm"}
+    if entry is not None:
+        out.update({"repo": entry.repo, "revision": entry.revision,
+                    "quantization": entry.quantization, "tool_parser": entry.tool_parser})
+    else:
+        out["catalog"] = "uncatalogued"
+    if env.get("LOCAL_QWEN_MAX_MODEL_LEN"):
+        out["max_model_len"] = str(env["LOCAL_QWEN_MAX_MODEL_LEN"])
+    return out
+
+
+def is_local_only(run_config: "RunModelConfig") -> bool:
+    return all(
+        spec is None or spec.provider == LOCAL_PROVIDER
+        for spec in (run_config.solver, run_config.improver, run_config.selector, run_config.judge)
     )
 
 
@@ -286,8 +326,13 @@ def resolve_run_model_config(
     profiles_path: Path | None = None,
     env: Mapping[str, str] = os.environ,
     require_judge: bool = False,
+    local_only: bool | None = None,
+    allow_official_judge: bool = False,
 ) -> RunModelConfig:
-    """Resolve CLI > profile > legacy environment/defaults without changing ``os.environ``."""
+    """Resolve CLI > profile > legacy environment/defaults without changing ``os.environ``.
+
+    ``local_only`` (or ``HARNESS2_LOCAL_ONLY=1``, or ``local_only = true`` in the profile)
+    rejects any role that is not the self-hosted ``local-qwen`` endpoint."""
     from .harness_registry import resolve_harness
 
     profiles = load_profiles(profiles_path, env=env)
@@ -355,6 +400,12 @@ def resolve_run_model_config(
     from .harness_registry import validate_run_config
 
     validate_run_config(result)
+    if local_only is None:
+        local_only = bool(selected.get("local_only")) or env.get("HARNESS2_LOCAL_ONLY") == "1"
+    if local_only:
+        from .local.guard import assert_routes_local
+
+        assert_routes_local(result, env, allow_official_judge=allow_official_judge)
     return result
 
 
@@ -375,6 +426,18 @@ def provider_environment(
         raise config.ConfigError(
             f"{spec.credential_env} is required for {spec.provider}/{spec.model_id}; "
             "set it in .env or the shell"
+        )
+    if spec.provider == LOCAL_PROVIDER:
+        from .local import catalog
+        from .local.guard import local_only_env
+
+        entry = catalog.by_served_name(spec.model_id)
+        return local_only_env(
+            base_env,
+            served_name=spec.model_id,
+            base_url=spec.base_url or "http://127.0.0.1:8000/v1",
+            api_key=base_env.get("LOCAL_QWEN_API_KEY") or None,
+            reasoning=bool(entry and entry.thinking_default),
         )
     if spec.provider == "custom":
         if not spec.base_url:
@@ -406,6 +469,8 @@ def provider_environment(
 
 
 def credential_status(spec: ModelSpec, env: Mapping[str, str] = os.environ) -> str:
+    if spec.provider == LOCAL_PROVIDER:
+        return "PASS"  # no paid credential exists for a self-hosted endpoint
     if spec.provider == "google-vertex":
         project = env.get("GOOGLE_CLOUD_PROJECT") or config.VERTEX_PROJECT
         explicit = env.get("GOOGLE_APPLICATION_CREDENTIALS")
@@ -440,6 +505,7 @@ __all__ = [
     "ROLES",
     "SECRET_ENV_NAMES",
     "credential_status",
+    "is_local_only",
     "load_profiles",
     "parse_model_ref",
     "provider_environment",

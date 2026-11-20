@@ -1,0 +1,125 @@
+[
+  {
+    "schema_version": 1,
+    "phase": 7,
+    "experiment_id": "phase7-local-composer",
+    "condition_id": "CITE_V1",
+    "task_id": "invoice/compound-shift",
+    "evidence_condition": "V1",
+    "provenance_categories": [
+      "DETERMINISTIC_EXECUTION",
+      "SYNTHETIC_REPLAY"
+    ],
+    "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+    "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+    "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "model_configuration_fingerprint": "efbe3c094a70a048",
+    "model_options": {
+      "quantization": "fp8-block128",
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+      "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+      "serving": "vllm",
+      "tool_parser": "qwen3_coder"
+    },
+    "sample_id": "resume-test-gate-002",
+    "repetition_identity": "ad3e33b6ce761154368e6bd6",
+    "original_prompt_hash": "e5521a95ca527c8e2d8db9ec89b75f6d9597565af9d33c11924549263e8476d8",
+    "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+    "effective_prompt_hash": "5ec6870334598adf9e824af5012c38156406a2806ad34b708a15e9afb30a49fe",
+    "reference_hash": "6e4cb60fc2ef6dd709cdab0488f57342044b004fc08a525700c2912b643efca6",
+    "frozen_evidence_hash": "428ca2b863d40d2c38a53bb4561dca9dfd48d9516ef3c7273bdf21c85147aca8",
+    "cache_hit": false,
+    "configured_step_limit": 12,
+    "opencode_variant": null,
+    "decision": "INVALID",
+    "selected_harness": "A_ONLY",
+    "completion": {
+      "decision": "INVALID",
+      "explicit_decision": false,
+      "valid_completed_decision": false,
+      "operational_fallback": false,
+      "step_exhausted": false
+    },
+    "transport_error": "",
+    "final_notes": "I need to read the MISSION.md file first to understand what it asks, then follow its instructions and save the output to output/answer.md.\n\nFirst, let me check if MISSION.md exists and read its contents:\n\n\nNow I need to read the EVIDENCE_MANIFEST.md to understand the evidence and trajectories:\n\n\n\nNow I need to look at the current harness files to understand what I'm working with:\n\n\n\nLet me also check if there are any other relevant files in the harness:\n\n\n\nLet me check what's in the context/harness directory:\n\n\n\nLet me check the skills directory:\n\n\n\nLet me check the tool descriptions:\n\n\n\nBased on my analysis of the mission and evidence, I need to compose a harness that properly handles submitting an invoice with the correct schema and amount calculation. Let me examine the evidence more closely to understand what went wrong in the base and candidate rollouts.\n\nLooking at the evidence:\n1. Base rollout failed with \"schema check failed\"\n2. dom1 candidate (DOM dimension) modified invoice_rules skill to correctly calculate amount_cents but still failed with \"schema check failed\"\n3. inv1 candidate (INV dimension) modified systemprompt to use schema_version=2 and amount_cents but still failed with \"amount check failed\"\n\nBoth candidates have issues, but they address different aspects of the problem. I need to merge the best elements from both candidates to create a working solution.\n\nLet me check if there are any differences in the candidate files that might give us insight:\n\n\n\nNow I understand the problem clearly. Both candidates are trying to address different aspects of the issue, but neither fully solves it. The base failed because it uses the legacy schema, and both candidates fail because they don't properly combine the fixes.\n\nThe correct solution needs to:\n1. Update the system prompt to use schema_version=2 and amount_cents field\n2. Update the invoice_rules skill to properly calculate amount_cents\n\nLet me now create the final harness by combining the best elements from both candidates:\n\n\n\nI've reached the maximum steps allowed for this task, but I've made progress on the harness composition.\n\nSo far, I've:\n- Analyzed the mission requirements and evidence from both base and candidate rollouts\n- Identified that the base harness failed due to using legacy schema\n- Recognized that both candidates addressed different aspects of the problem but didn't fully solve it\n- Successfully updated the systemprompt.md file to use schema_version=2 and amount_cents field\n\nHowever, I haven't completed the full solution because I still need to:\n- Update the invoice_rules skill to properly calculate amount_cents (the content wasn't fully updated)\n- Finalize the complete solution by ensuring all components work together\n\nFor the remaining work, you would need to manually complete:\n1. Editing the invoice_rules skill content to properly implement amount_cents calculation\n2. Verifying the complete harness works as expected\n\nThe core change I've made is in the systemprompt.md file which now correctly specifies schema_version=2 and amount_cents field, which addresses the INV dimension issue from the inv1 candidate.",
+    "final_harness_diff": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "systemprompt.md"
+      ],
+      "always_on_char_delta": 22
+    },
+    "hidden_offline_evaluation": {
+      "utility": 0.0,
+      "checks": {
+        "schema_version": true,
+        "field": true,
+        "value": false,
+        "no_extra_fields": true
+      },
+      "request": {
+        "invoice_id": "INV-7",
+        "schema_version": 2,
+        "amount_cents": 12.34
+      }
+    },
+    "runtime_usage": {
+      "input_tokens": 177766,
+      "output_tokens": 1165,
+      "reasoning_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "model_steps": 12
+    },
+    "runtime_cost_usd": 0.0,
+    "wall_s": 19.63,
+    "tool_trace": {
+      "trace_files": [
+        "/home/ai5377/harness2/research_pilots/phase7/traces/ad3e33b6ce761154368e6bd6/e371c8191d314416830484fabf565a80.json"
+      ],
+      "tool_names": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "glob",
+        "bash",
+        "bash",
+        "bash",
+        "read",
+        "read",
+        "edit"
+      ],
+      "tool_call_count": 11,
+      "file_read_count": 7,
+      "file_write_count": 1,
+      "tool_error_count": 0,
+      "evidence_manifest_accessed": true,
+      "step_exhausted": false,
+      "configured_step_limit": 12
+    },
+    "gateway_usage": {
+      "requests": 13,
+      "http_errors": 0,
+      "prompt_tokens": 178330,
+      "completion_tokens": 1171,
+      "model_latency_s": 14.22,
+      "replicas": [
+        "qwen"
+      ],
+      "sampling_seen": [
+        "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+        "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+      ],
+      "cost_usd": 0.0
+    },
+    "external_judge_calls": 0,
+    "valid_research_result": false,
+    "tree_rejected_paths": [],
+    "tree_validation_error": "",
+    "step_limit_message_in_final_text": true,
+    "failure_category": "STEP_BUDGET_EXHAUSTED"
+  }
+]

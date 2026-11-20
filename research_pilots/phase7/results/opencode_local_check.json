@@ -1,0 +1,60 @@
+{
+  "profile": "local_qwen",
+  "runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "model_fingerprint": "efbe3c094a70a048",
+  "opencode_rc": 0,
+  "wall_s": 9.5,
+  "tool_calls": [
+    {
+      "tool": "glob",
+      "status": "completed",
+      "input": "{\"pattern\": \"*.py\"}"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "input": "{\"filePath\": \"/tmp/h2q-oc-pwi8aten/calc.py\"}"
+    },
+    {
+      "tool": "read",
+      "status": "completed",
+      "input": "{\"filePath\": \"/tmp/h2q-oc-pwi8aten/test_calc.py\"}"
+    },
+    {
+      "tool": "edit",
+      "status": "completed",
+      "input": "{\"filePath\": \"/tmp/h2q-oc-pwi8aten/calc.py\", \"oldString\": \"def add(a, b):\\n    return a - b\", \"newString\": \"def add(a, b):\\n    return a + b\"}"
+    },
+    {
+      "tool": "bash",
+      "status": "completed",
+      "input": "{\"command\": \"cd /tmp/h2q-oc-pwi8aten && python3 test_calc.py\", \"description\": \"Run the test to verify the fix\"}"
+    }
+  ],
+  "edit_tool_used": true,
+  "bash_tool_used": true,
+  "file_modified": true,
+  "test_passes_after": true,
+  "final_text": "The bug was in the add function in calc.py, which was using subtraction instead of addition. I fixed it by changing `return a - b` to `return a + b`.",
+  "errors": [],
+  "stderr_tail": "",
+  "gateway_requests": 7,
+  "gateway_models": [
+    "qwen3-coder-30b-a3b-instruct-fp8"
+  ],
+  "gateway_rejections": [],
+  "gateway_prompt_tokens": 63873,
+  "gateway_completion_tokens": 340,
+  "sandbox_network_probes": {
+    "openrouter_https": "blocked: URLError",
+    "openai_https": "blocked: URLError",
+    "vertex_dns": "blocked: gaierror",
+    "host_vllm_8000": "blocked: ConnectionRefusedError",
+    "public_ip_1_1_1_1": "blocked: OSError",
+    "gateway_models": "qwen3-coder-30b-a3b-instruct-fp8",
+    "gateway_relay": "REACHABLE",
+    "secret_env": []
+  },
+  "network_fence_ok": true,
+  "pass": true
+}

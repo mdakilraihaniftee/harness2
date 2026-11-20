@@ -1,0 +1,115 @@
+{
+  "base_url": "unix:/scratch/ai5377/harness2-qwen/state/gateways/qwen/gateway.sock",
+  "model": "qwen3-coder-30b-a3b-instruct-fp8",
+  "context": 32768,
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "check": "models_identity",
+      "pass": true,
+      "seconds": 0.0,
+      "detail": {
+        "ids": [
+          "qwen3-coder-30b-a3b-instruct-fp8"
+        ]
+      }
+    },
+    {
+      "check": "plain_chat_and_usage",
+      "pass": true,
+      "seconds": 0.09,
+      "detail": {
+        "text": "LOCAL-QWEN-OK",
+        "usage": {
+          "prompt_tokens": 18,
+          "total_tokens": 25,
+          "completion_tokens": 7,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "latency_s": 0.09,
+        "model": "qwen3-coder-30b-a3b-instruct-fp8"
+      }
+    },
+    {
+      "check": "tool_call_generation",
+      "pass": true,
+      "seconds": 0.29,
+      "detail": {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Rochester"
+        },
+        "finish_reason": "tool_calls",
+        "latency_s": 0.29
+      }
+    },
+    {
+      "check": "tool_result_continuation",
+      "pass": true,
+      "seconds": 0.13,
+      "detail": {
+        "text": "The current temperature in Rochester is -3.5\u00b0C.\n"
+      }
+    },
+    {
+      "check": "forced_tool_choice",
+      "pass": true,
+      "seconds": 0.37,
+      "detail": {
+        "arguments": {
+          "path": "notes.txt",
+          "content": "hello harness"
+        }
+      }
+    },
+    {
+      "check": "streamed_tool_call",
+      "pass": true,
+      "seconds": 0.27,
+      "detail": {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Rochester"
+        },
+        "finish_reason": "tool_calls",
+        "usage": {
+          "prompt_tokens": 379,
+          "total_tokens": 403,
+          "completion_tokens": 24
+        },
+        "latency_s": 0.27
+      }
+    },
+    {
+      "check": "long_context_needle",
+      "pass": true,
+      "seconds": 0.28,
+      "detail": {
+        "prompt_tokens": 15085,
+        "text": "MAGENTA-4471",
+        "latency_s": 0.28
+      }
+    },
+    {
+      "check": "over_limit_rejected",
+      "pass": true,
+      "seconds": 0.13,
+      "detail": {
+        "status": 400,
+        "error": "{'error': {'message': \"This model's maximum context length is 32768 tokens. However, your prompt contains at least 32769 input tokens, which exceeds this limit even without any output tokens. Please r"
+      }
+    },
+    {
+      "check": "wrong_model_rejected",
+      "pass": true,
+      "seconds": 0.0,
+      "detail": {
+        "status": 403,
+        "error": "{'error': {'message': \"LOCAL_ONLY_BLOCK: model 'openrouter/qwen/qwen3-coder-flash' is not the served local model 'qwen3-coder-30b-a3b-instruct-fp8'\", 'type': 'harness2_local_only', 'code': 403}}"
+      }
+    }
+  ],
+  "time": "2026-11-20T03:10:47"
+}

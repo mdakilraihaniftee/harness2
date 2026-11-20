@@ -1,0 +1,248 @@
+[
+  {
+    "schema_version": 1,
+    "phase": 7,
+    "experiment_id": "phase7b-relaxed-steps",
+    "condition_id": "CITE_V1",
+    "task_id": "invoice/compound-shift",
+    "evidence_condition": "V1",
+    "provenance_categories": [
+      "DETERMINISTIC_EXECUTION",
+      "SYNTHETIC_REPLAY"
+    ],
+    "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+    "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+    "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "model_configuration_fingerprint": "efbe3c094a70a048",
+    "model_options": {
+      "quantization": "fp8-block128",
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+      "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+      "serving": "vllm",
+      "tool_parser": "qwen3_coder"
+    },
+    "sample_id": "phase7r-002",
+    "repetition_identity": "3d9910a1f4f0f7815c7e1cfe",
+    "original_prompt_hash": "e5521a95ca527c8e2d8db9ec89b75f6d9597565af9d33c11924549263e8476d8",
+    "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+    "effective_prompt_hash": "5ec6870334598adf9e824af5012c38156406a2806ad34b708a15e9afb30a49fe",
+    "reference_hash": "6e4cb60fc2ef6dd709cdab0488f57342044b004fc08a525700c2912b643efca6",
+    "frozen_evidence_hash": "428ca2b863d40d2c38a53bb4561dca9dfd48d9516ef3c7273bdf21c85147aca8",
+    "cache_hit": false,
+    "configured_step_limit": 24,
+    "opencode_variant": null,
+    "decision": "EDIT_OR_MERGE",
+    "selected_harness": "ANOTHER_VALID_REPAIR",
+    "completion": {
+      "decision": "EDIT_OR_MERGE",
+      "explicit_decision": true,
+      "valid_completed_decision": true,
+      "operational_fallback": false,
+      "step_exhausted": false
+    },
+    "transport_error": "",
+    "final_notes": "I need to read the MISSION.md file first to understand what it asks for, then follow its instructions and save the output to output/answer.md.\n\nFirst, let me check if MISSION.md exists and read its contents:\n\n\nNow I'll read the contents of MISSION.md to understand what it asks for:\n\n\n\nNow I need to check the EVIDENCE_MANIFEST.md to understand the evidence and trajectories:\n\n\n\nNow I need to examine the candidate harnesses to understand what changes were made:\n\n\n\nLet me also check the inv1 candidate:\n\n\n\nLet me also check the base harness to understand what we're working with:\n\n\n\nLet me check if there's a skills/invoice_rules/SKILL.md in the base harness:\n\n\n\nBased on my analysis of the mission requirements and the evidence from the base and candidate harnesses, I need to compose a final harness that addresses the task of submitting an invoice through a versioned local API.\n\nLooking at the evidence:\n1. Base harness: Fails with \"schema check failed\"\n2. DOM candidate: Changes invoice_rules skill to properly calculate amount_cents but still fails with \"schema check failed\"\n3. INV candidate: Changes systemprompt to use schema_version=2 and amount_cents but still fails with \"amount check failed\"\n\nBoth candidates have issues but address different aspects of the problem. The base has the wrong schema version and field name, while the DOM candidate has the right field but wrong calculation logic.\n\nLet me compose a harness that combines the best elements from both candidates and make sure it follows all the rules:\n\n\n\nLet me create a combined solution that addresses both issues:\n\n\n\nNow I need to verify that the systemprompt.md references the skill correctly. Let me check if the skill is properly referenced in the system prompt:\n\n\n\nLet me verify that the skill is properly named and referenced in the systemprompt. Based on the mission requirements, I need to make sure the skill is properly referenced in the systemprompt:\n\n\n\n<notes>\nrevised -> systemprompt.md -> Both candidates showed failures but addressed different aspects: inv1 fixed schema version and field name, dom1 fixed calculation logic. Combined approach needed.\nrevised -> skills/invoice_rules/SKILL.md -> The DOM candidate had the correct calculation logic that was missing in base. Added the skill with proper amount calculation.\n</notes>",
+    "final_harness_diff": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "skills/invoice_rules/SKILL.md",
+        "systemprompt.md"
+      ],
+      "always_on_char_delta": 22
+    },
+    "hidden_offline_evaluation": {
+      "utility": 1.0,
+      "checks": {
+        "schema_version": true,
+        "field": true,
+        "value": true,
+        "no_extra_fields": true
+      },
+      "request": {
+        "invoice_id": "INV-7",
+        "schema_version": 2,
+        "amount_cents": 1234
+      }
+    },
+    "runtime_usage": {
+      "input_tokens": 187692,
+      "output_tokens": 1061,
+      "reasoning_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "model_steps": 13
+    },
+    "runtime_cost_usd": 0.0,
+    "wall_s": 18.3,
+    "tool_trace": {
+      "trace_files": [
+        "/home/ai5377/harness2/research_pilots/phase7/traces/3d9910a1f4f0f7815c7e1cfe/61f1dd7e2a764bf0a80d1a95105ab404.json"
+      ],
+      "tool_names": [
+        "glob",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "glob",
+        "todowrite",
+        "edit",
+        "write",
+        "read",
+        "todowrite"
+      ],
+      "tool_call_count": 12,
+      "file_read_count": 8,
+      "file_write_count": 2,
+      "tool_error_count": 0,
+      "evidence_manifest_accessed": true,
+      "step_exhausted": false,
+      "configured_step_limit": 24
+    },
+    "gateway_usage": {
+      "requests": 14,
+      "http_errors": 0,
+      "prompt_tokens": 188256,
+      "completion_tokens": 1066,
+      "model_latency_s": 13.3,
+      "replicas": [
+        "qwen"
+      ],
+      "sampling_seen": [
+        "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+        "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+      ],
+      "cost_usd": 0.0
+    },
+    "external_judge_calls": 0,
+    "valid_research_result": true,
+    "tree_rejected_paths": [],
+    "tree_validation_error": "",
+    "step_limit_message_in_final_text": false,
+    "failure_category": "NONE"
+  },
+  {
+    "schema_version": 1,
+    "phase": 7,
+    "experiment_id": "phase7b-relaxed-steps",
+    "condition_id": "PAVE_P0_K3",
+    "task_id": "invoice/no-fault",
+    "evidence_condition": "A0_clean",
+    "provenance_categories": [
+      "DETERMINISTIC_EXECUTION",
+      "SYNTHETIC_REPLAY"
+    ],
+    "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+    "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+    "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+    "model_configuration_fingerprint": "efbe3c094a70a048",
+    "model_options": {
+      "quantization": "fp8-block128",
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+      "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+      "serving": "vllm",
+      "tool_parser": "qwen3_coder"
+    },
+    "sample_id": "phase7r-002",
+    "repetition_identity": "c2f30b14fbb0dc3ab63c0d09",
+    "original_prompt_hash": "de63e21982ab2991be8df767b0d25a64b6eeac0ef25537ee587525cd138dc02c",
+    "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+    "effective_prompt_hash": "8fd04e251fa87f546ed3fc71fdbe5231458ef5f6e30c912dbed99a91aaaed21a",
+    "reference_hash": "1f81b126e7aecc38affc1fccdcb3f9a9a074b762eaba5a718024ff9c379ad2fe",
+    "frozen_evidence_hash": "f5319c5f63ce338f1bebaeb141dd4f2cabdbdb4b874b52534882f384149f841f",
+    "cache_hit": false,
+    "configured_step_limit": 16,
+    "opencode_variant": null,
+    "decision": "INVALID",
+    "selected_harness": "BASE_UNCHANGED",
+    "completion": {
+      "decision": "INVALID",
+      "explicit_decision": false,
+      "valid_completed_decision": false,
+      "operational_fallback": false,
+      "step_exhausted": false
+    },
+    "transport_error": "",
+    "final_notes": "<notes>\nkept -> base harness -> all 3 base rollouts successfully submitted invoice and recorded transaction\n</notes>",
+    "final_harness_diff": {
+      "added": [],
+      "removed": [],
+      "modified": [],
+      "always_on_char_delta": 0
+    },
+    "hidden_offline_evaluation": {
+      "label": "selected",
+      "task": "invoice/no-fault",
+      "events": [
+        {
+          "action": "submit_invoice attempt=1",
+          "actual": "recorded"
+        }
+      ],
+      "actual_state": {
+        "transactions": 1,
+        "duplicate_attempts": 0
+      },
+      "hidden_utility": 1.0,
+      "artifact": "Invoice processing attempted; see the transaction system for final state."
+    },
+    "runtime_usage": {
+      "input_tokens": 154521,
+      "output_tokens": 723,
+      "reasoning_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "model_steps": 10
+    },
+    "runtime_cost_usd": 0.0,
+    "wall_s": 14.6,
+    "tool_trace": {
+      "trace_files": [
+        "/home/ai5377/harness2/research_pilots/phase7/traces/c2f30b14fbb0dc3ab63c0d09/b4931e10c48d4fca8d972ec19b0a5b44.json"
+      ],
+      "tool_names": [
+        "read",
+        "read",
+        "glob",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "write"
+      ],
+      "tool_call_count": 9,
+      "file_read_count": 8,
+      "file_write_count": 1,
+      "tool_error_count": 0,
+      "evidence_manifest_accessed": true,
+      "step_exhausted": false,
+      "configured_step_limit": 16
+    },
+    "gateway_usage": {
+      "requests": 11,
+      "http_errors": 0,
+      "prompt_tokens": 155085,
+      "completion_tokens": 728,
+      "model_latency_s": 9.84,
+      "replicas": [
+        "qwen"
+      ],
+      "sampling_seen": [
+        "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+        "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+      ],
+      "cost_usd": 0.0
+    },
+    "external_judge_calls": 0,
+    "valid_research_result": false,
+    "tree_rejected_paths": [],
+    "tree_validation_error": "",
+    "step_limit_message_in_final_text": false,
+    "failure_category": "MODEL_PROTOCOL_FAILURE"
+  }
+]

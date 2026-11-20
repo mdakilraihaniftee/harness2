@@ -1,0 +1,20 @@
+{
+  "label": "phase7.CITE_V1.4929ee42ea565c2c01375e98",
+  "ok": true,
+  "channel": "opencode",
+  "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "effort": "",
+  "attempts": 1,
+  "wall_s": 19.1,
+  "cost_usd": 0.0,
+  "usage": {
+    "input_tokens": 171317,
+    "output_tokens": 1131,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "model_steps": 12
+  },
+  "model_calls": 1,
+  "error": ""
+}

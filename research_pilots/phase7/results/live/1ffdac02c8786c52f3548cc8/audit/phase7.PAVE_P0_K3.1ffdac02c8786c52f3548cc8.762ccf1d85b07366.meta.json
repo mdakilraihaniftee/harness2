@@ -1,0 +1,20 @@
+{
+  "label": "phase7.PAVE_P0_K3.1ffdac02c8786c52f3548cc8",
+  "ok": true,
+  "channel": "opencode",
+  "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "effort": "",
+  "attempts": 1,
+  "wall_s": 11.7,
+  "cost_usd": 0.0,
+  "usage": {
+    "input_tokens": 104527,
+    "output_tokens": 590,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "model_steps": 7
+  },
+  "model_calls": 1,
+  "error": ""
+}

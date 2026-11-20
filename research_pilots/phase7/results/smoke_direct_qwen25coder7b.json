@@ -1,0 +1,113 @@
+{
+  "base_url": "http://127.0.0.1:8100/v1",
+  "model": "qwen2.5-coder-7b-instruct",
+  "context": 32768,
+  "passed": 6,
+  "total": 9,
+  "results": [
+    {
+      "check": "models_identity",
+      "pass": true,
+      "seconds": 0.01,
+      "detail": {
+        "ids": [
+          "qwen2.5-coder-7b-instruct"
+        ]
+      }
+    },
+    {
+      "check": "plain_chat_and_usage",
+      "pass": true,
+      "seconds": 0.33,
+      "detail": {
+        "text": "LOCAL-QWEN-OK",
+        "usage": {
+          "prompt_tokens": 39,
+          "total_tokens": 46,
+          "completion_tokens": 7,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "latency_s": 0.33,
+        "model": "qwen2.5-coder-7b-instruct"
+      }
+    },
+    {
+      "check": "tool_call_generation",
+      "pass": false,
+      "seconds": 0.66,
+      "detail": {
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Rochester\"\n  }\n}\n```",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        }
+      }
+    },
+    {
+      "check": "tool_result_continuation",
+      "pass": false,
+      "detail": "skipped: no tool call"
+    },
+    {
+      "check": "forced_tool_choice",
+      "pass": true,
+      "seconds": 1.31,
+      "detail": {
+        "arguments": {
+          "path": "notes.txt",
+          "content": "hello harness"
+        }
+      }
+    },
+    {
+      "check": "streamed_tool_call",
+      "pass": false,
+      "seconds": 0.68,
+      "detail": {
+        "name": "",
+        "arguments": {},
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 252,
+          "total_tokens": 283,
+          "completion_tokens": 31
+        },
+        "latency_s": 0.68
+      }
+    },
+    {
+      "check": "long_context_needle",
+      "pass": true,
+      "seconds": 1.56,
+      "detail": {
+        "prompt_tokens": 15106,
+        "text": "MAGENTA-4471",
+        "latency_s": 1.56
+      }
+    },
+    {
+      "check": "over_limit_rejected",
+      "pass": true,
+      "seconds": 0.15,
+      "detail": {
+        "status": 400,
+        "error": "{'error': {'message': \"This model's maximum context length is 32768 tokens. However, your prompt contains at least 32769 input tokens, which exceeds this limit even without any output tokens. Please r"
+      }
+    },
+    {
+      "check": "wrong_model_rejected",
+      "pass": true,
+      "seconds": 0.01,
+      "detail": {
+        "status": 404,
+        "error": "{'error': {'message': 'The model `openrouter/qwen/qwen3-coder-flash` does not exist. Valid aliases: qwen2.5-coder-7b-instruct.', 'type': 'NotFoundError', 'param': 'model', 'code': 404}}"
+      }
+    }
+  ],
+  "time": "2026-11-20T02:42:53"
+}

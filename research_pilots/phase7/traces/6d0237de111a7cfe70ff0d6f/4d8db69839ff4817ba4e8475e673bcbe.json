@@ -1,0 +1,9 @@
+{
+  "started_at_utc": "2026-11-20T07:16:42.983947+00:00",
+  "workspace": "/tmp/harness2-prop-3y0p3s1o",
+  "raw_event_log": "/home/ai5377/harness2/research_pilots/phase7/traces/6d0237de111a7cfe70ff0d6f/4d8db69839ff4817ba4e8475e673bcbe.events.jsonl",
+  "usage_events": [],
+  "tool_events": [],
+  "exit_code": -15,
+  "wall_s": 642.883
+}

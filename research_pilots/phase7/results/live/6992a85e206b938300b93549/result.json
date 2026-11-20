@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "phase": 7,
+  "experiment_id": "phase7-local-composer",
+  "condition_id": "CITE_V1",
+  "task_id": "invoice/compound-shift",
+  "evidence_condition": "V1",
+  "provenance_categories": [
+    "DETERMINISTIC_EXECUTION",
+    "SYNTHETIC_REPLAY"
+  ],
+  "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+  "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+  "model": "local-qwen/qwen2.5-coder-7b-instruct",
+  "actual_runtime_model": "local-qwen/qwen2.5-coder-7b-instruct",
+  "model_configuration_fingerprint": "5a052632d5a43f91",
+  "model_options": {
+    "quantization": "bf16",
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "serving": "vllm",
+    "tool_parser": "hermes"
+  },
+  "sample_id": "phase7-7b-001",
+  "repetition_identity": "6992a85e206b938300b93549",
+  "original_prompt_hash": "e5521a95ca527c8e2d8db9ec89b75f6d9597565af9d33c11924549263e8476d8",
+  "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+  "effective_prompt_hash": "5ec6870334598adf9e824af5012c38156406a2806ad34b708a15e9afb30a49fe",
+  "reference_hash": "6e4cb60fc2ef6dd709cdab0488f57342044b004fc08a525700c2912b643efca6",
+  "frozen_evidence_hash": "428ca2b863d40d2c38a53bb4561dca9dfd48d9516ef3c7273bdf21c85147aca8",
+  "cache_hit": false,
+  "configured_step_limit": 12,
+  "opencode_variant": null,
+  "decision": "OPERATIONAL_FAILURE",
+  "selected_harness": "BASE_UNCHANGED",
+  "completion": {
+    "decision": "OPERATIONAL_FAILURE",
+    "explicit_decision": false,
+    "valid_completed_decision": false,
+    "operational_fallback": false,
+    "step_exhausted": false
+  },
+  "transport_error": "",
+  "final_notes": "```json\n{\n  \"name\": \"read\",\n  \"arguments\": {\n    \"filePath\": \"/tmp/harness2-prop-_i4s3fa0/MISSION.md\"\n  }\n}\n```",
+  "final_harness_diff": {
+    "added": [],
+    "removed": [],
+    "modified": [],
+    "always_on_char_delta": 0
+  },
+  "hidden_offline_evaluation": {
+    "utility": 0.0,
+    "checks": {
+      "schema_version": false,
+      "field": false,
+      "value": false,
+      "no_extra_fields": false
+    },
+    "request": {
+      "invoice_id": "INV-7",
+      "amount": 12.34
+    }
+  },
+  "runtime_usage": {
+    "input_tokens": 10175,
+    "output_tokens": 42,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "model_steps": 1
+  },
+  "runtime_cost_usd": 0.0,
+  "wall_s": 5.97,
+  "tool_trace": {
+    "trace_files": [
+      "/home/ai5377/harness2/research_pilots/phase7/traces/6992a85e206b938300b93549/7062b6383c284cbe8dcd4c9149492c05.json"
+    ],
+    "tool_names": [],
+    "tool_call_count": 0,
+    "file_read_count": 0,
+    "file_write_count": 0,
+    "tool_error_count": 0,
+    "evidence_manifest_accessed": false,
+    "step_exhausted": false,
+    "configured_step_limit": 12
+  },
+  "gateway_usage": {
+    "requests": 2,
+    "http_errors": 0,
+    "prompt_tokens": 10739,
+    "completion_tokens": 50,
+    "model_latency_s": 2.5,
+    "replicas": [
+      "qwen7b"
+    ],
+    "sampling_seen": [
+      "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+      "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+    ],
+    "cost_usd": 0.0
+  },
+  "external_judge_calls": 0,
+  "valid_research_result": false,
+  "tree_rejected_paths": [],
+  "tree_validation_error": "",
+  "step_limit_message_in_final_text": false,
+  "failure_category": "MODEL_PROTOCOL_FAILURE"
+}

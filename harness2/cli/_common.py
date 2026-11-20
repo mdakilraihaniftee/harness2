@@ -21,6 +21,7 @@ judge/report read them back.
 from __future__ import annotations
 
 import argparse
+import os
 from dataclasses import replace
 from pathlib import Path
 
@@ -147,6 +148,36 @@ def _configure_adapter(adapter: BenchmarkAdapter, run_config: RunModelConfig | N
 
 
 def resolve_model_args(args, *, require_judge: bool = False) -> RunModelConfig:
+    run_config = _resolve_model_args(args, require_judge=require_judge)
+    from ..model_config import is_local_only
+
+    judge = run_config.judge
+    if (
+        require_judge
+        and not getattr(args, "print_config", False)
+        and judge is not None
+        and judge.provider == "local-qwen"
+        and not getattr(args, "experimental_local_judge", False)
+    ):
+        raise config.ConfigError(
+            "the judge resolves to the local Qwen model; official JobBench/LAB/WorkBuddy scores "
+            "need their official judges. Pass --experimental-local-judge to run a clearly "
+            "labelled EXPERIMENTAL_LOCAL_JUDGE instead, or --judge-model for the official judge"
+        )
+    if is_local_only(run_config) and os.environ.get("HARNESS2_SKIP_ENDPOINT_CHECK") != "1":
+        from ..local.guard import verify_endpoint
+
+        spec = run_config.solver
+        if not getattr(args, "dry_run", False) and not getattr(args, "print_config", False):
+            verify_endpoint(
+                spec.base_url or "http://127.0.0.1:8000/v1",
+                spec.model_id,
+                api_key=os.environ.get("LOCAL_QWEN_API_KEY"),
+            )
+    return run_config
+
+
+def _resolve_model_args(args, *, require_judge: bool = False) -> RunModelConfig:
     return resolve_run_model_config(
         harness=getattr(args, "harness", None),
         substrate=getattr(args, "substrate", None),
@@ -158,6 +189,7 @@ def resolve_model_args(args, *, require_judge: bool = False) -> RunModelConfig:
         profile=getattr(args, "model_profile", None),
         profiles_path=getattr(args, "model_profiles_file", None),
         require_judge=require_judge,
+        local_only=getattr(args, "local_only", None),
     )
 
 
@@ -236,6 +268,19 @@ def add_model_args(p: argparse._ActionsContainer) -> None:
         "--print-config",
         action="store_true",
         help="print resolved secret-free model configuration and exit",
+    )
+    p.add_argument(
+        "--local-only",
+        action="store_true",
+        default=None,
+        help="reject every non-self-hosted route (also: HARNESS2_LOCAL_ONLY=1 or a profile "
+        "with local_only = true); the endpoint must report the requested model",
+    )
+    p.add_argument(
+        "--experimental-local-judge",
+        action="store_true",
+        help="allow a local-qwen benchmark judge; scores are labelled EXPERIMENTAL_LOCAL_JUDGE "
+        "and are NOT official benchmark scores",
     )
 
 

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "phase": 7,
+  "experiment_id": "phase7-local-composer",
+  "condition_id": "CITE_V1",
+  "task_id": "invoice/compound-shift",
+  "evidence_condition": "V1",
+  "provenance_categories": [
+    "DETERMINISTIC_EXECUTION",
+    "SYNTHETIC_REPLAY"
+  ],
+  "trajectory_kind": "CONTROLLED_SYNTHETIC_REPLAY",
+  "interface": "COMPACT_MANIFEST_WITH_NEUTRAL_NAVIGATION",
+  "model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "actual_runtime_model": "local-qwen/qwen3-coder-30b-a3b-instruct-fp8",
+  "model_configuration_fingerprint": "efbe3c094a70a048",
+  "model_options": {
+    "quantization": "fp8-block128",
+    "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+    "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+    "serving": "vllm",
+    "tool_parser": "qwen3_coder"
+  },
+  "sample_id": "resume-test-gate-003",
+  "repetition_identity": "9aa8cd58686a4db7a1e8e247",
+  "original_prompt_hash": "e5521a95ca527c8e2d8db9ec89b75f6d9597565af9d33c11924549263e8476d8",
+  "navigation_instruction_hash": "a6c7f3d6ae3ffb0060a82d814b375e75a2bde3bae37bf6a353ab0cf6c7312321",
+  "effective_prompt_hash": "5ec6870334598adf9e824af5012c38156406a2806ad34b708a15e9afb30a49fe",
+  "reference_hash": "6e4cb60fc2ef6dd709cdab0488f57342044b004fc08a525700c2912b643efca6",
+  "frozen_evidence_hash": "428ca2b863d40d2c38a53bb4561dca9dfd48d9516ef3c7273bdf21c85147aca8",
+  "cache_hit": false,
+  "configured_step_limit": 12,
+  "opencode_variant": null,
+  "decision": "INVALID",
+  "selected_harness": "BASE_UNCHANGED",
+  "completion": {
+    "decision": "INVALID",
+    "explicit_decision": false,
+    "valid_completed_decision": false,
+    "operational_fallback": false,
+    "step_exhausted": false
+  },
+  "transport_error": "",
+  "final_notes": "I'll read the MISSION.md file first to understand what's required, then follow its instructions and save the output to output/answer.md.\n\n\nNow I need to read the EVIDENCE_MANIFEST.md to understand the candidates and base rollouts:\n\n\n\nLet me check the current harness files to understand what we're working with:\n\n\n\nNow I need to check the trajectory files to better understand what happened in the rollouts:\n\n\n\nLet me check if there are any deliverables to understand what's expected:\n\n\n\nI've analyzed the mission requirements and evidence from the rollouts. The task is to submit one synthetic invoice through a versioned local API.\n\nAfter reviewing the evidence:\n- Base rollout failed with \"schema check failed\"\n- DOM candidate (domain knowledge) failed with \"schema check failed\" \n- INV candidate (agent behavior) failed with \"amount check failed\"\n\nBoth candidates made changes that didn't resolve the core issue. The base harness has the original system prompt and skill definition, but all rollouts failed to properly submit the invoice due to schema/amount validation errors.\n\nBased on the evidence, I recommend KEEP_BASE because:\n- All three rollouts (base + 2 candidates) failed with similar validation errors\n- No candidate showed a clear improvement over the base\n- The base has a minimal, stable configuration that follows the task requirements\n\n<notes>\nkept -> systemprompt.md -> failed in 3/3 rollouts (base, dom1, inv1) with schema/amount validation errors\nkept -> skills/invoice_rules/SKILL.md -> failed in 3/3 rollouts (base, dom1, inv1) with schema/amount validation errors\n</notes>",
+  "final_harness_diff": {
+    "added": [],
+    "removed": [],
+    "modified": [],
+    "always_on_char_delta": 0
+  },
+  "hidden_offline_evaluation": {
+    "utility": 0.0,
+    "checks": {
+      "schema_version": false,
+      "field": false,
+      "value": false,
+      "no_extra_fields": false
+    },
+    "request": {
+      "invoice_id": "INV-7",
+      "amount": 12.34
+    }
+  },
+  "runtime_usage": {
+    "input_tokens": 174990,
+    "output_tokens": 647,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "model_steps": 12
+  },
+  "runtime_cost_usd": 0.0,
+  "wall_s": 14.4,
+  "tool_trace": {
+    "trace_files": [
+      "/home/ai5377/harness2/research_pilots/phase7/traces/9aa8cd58686a4db7a1e8e247/8b9fadc8c9214302a6c65db1d3245adf.json"
+    ],
+    "tool_names": [
+      "read",
+      "read",
+      "read",
+      "read",
+      "read",
+      "read",
+      "read",
+      "glob",
+      "read",
+      "read",
+      "read"
+    ],
+    "tool_call_count": 11,
+    "file_read_count": 11,
+    "file_write_count": 0,
+    "tool_error_count": 0,
+    "evidence_manifest_accessed": true,
+    "step_exhausted": false,
+    "configured_step_limit": 12
+  },
+  "gateway_usage": {
+    "requests": 13,
+    "http_errors": 0,
+    "prompt_tokens": 175554,
+    "completion_tokens": 652,
+    "model_latency_s": 9.13,
+    "replicas": [
+      "qwen"
+    ],
+    "sampling_seen": [
+      "{\"max_tokens\": 8192, \"temperature\": 0.5, \"top_p\": 1}",
+      "{\"max_tokens\": 8192, \"temperature\": 0.55, \"top_p\": 1}"
+    ],
+    "cost_usd": 0.0
+  },
+  "external_judge_calls": 0,
+  "valid_research_result": false,
+  "tree_rejected_paths": [],
+  "tree_validation_error": "",
+  "step_limit_message_in_final_text": false,
+  "failure_category": "MODEL_PROTOCOL_FAILURE"
+}

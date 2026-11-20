@@ -32,3 +32,41 @@ solver = "env:HARNESS2_CUSTOM_MODEL"
 improver = "env:HARNESS2_CUSTOM_MODEL"
 base_url_env = "HARNESS2_CUSTOM_BASE_URL"
 credential_env = "HARNESS2_CUSTOM_API_KEY"
+
+# --- Self-hosted Qwen (Phase 7). Zero hosted-inference cost; see docs/local_qwen/README.md. ---
+# Every role resolves to the local vLLM endpoint (LOCAL_QWEN_BASE_URL, default
+# http://127.0.0.1:8000/v1, or the local gateway). `local_only = true` makes resolution reject any
+# non-local role. The judge row is an EXPERIMENTAL local judge, never an official benchmark score.
+# Different models/quantizations are different experimental conditions (different fingerprints).
+
+[profiles.local_qwen]
+harness = "opencode"
+local_only = true
+solver = "local-qwen/qwen3-coder-30b-a3b-instruct-fp8"
+improver = "local-qwen/qwen3-coder-30b-a3b-instruct-fp8"
+selector = "local-qwen/qwen3-coder-30b-a3b-instruct-fp8"
+judge = "local-qwen/qwen3-coder-30b-a3b-instruct-fp8"
+
+[profiles.local_qwen_bf16]
+harness = "opencode"
+local_only = true
+solver = "local-qwen/qwen3-coder-30b-a3b-instruct"
+improver = "local-qwen/qwen3-coder-30b-a3b-instruct"
+selector = "local-qwen/qwen3-coder-30b-a3b-instruct"
+judge = "local-qwen/qwen3-coder-30b-a3b-instruct"
+
+[profiles.local_qwen_7b]
+harness = "opencode"
+local_only = true
+solver = "local-qwen/qwen2.5-coder-7b-instruct"
+improver = "local-qwen/qwen2.5-coder-7b-instruct"
+selector = "local-qwen/qwen2.5-coder-7b-instruct"
+judge = "local-qwen/qwen2.5-coder-7b-instruct"
+
+[profiles.local_qwen36]
+harness = "opencode"
+local_only = true
+solver = "local-qwen/qwen3.6-35b-a3b-fp8"
+improver = "local-qwen/qwen3.6-35b-a3b-fp8"
+selector = "local-qwen/qwen3.6-35b-a3b-fp8"
+judge = "local-qwen/qwen3.6-35b-a3b-fp8"

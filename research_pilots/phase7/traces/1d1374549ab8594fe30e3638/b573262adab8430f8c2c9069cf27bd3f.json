@@ -1,0 +1,46 @@
+{
+  "started_at_utc": "2026-11-20T08:12:35.077416+00:00",
+  "workspace": "/tmp/harness2-prop-mo2qe2h5",
+  "raw_event_log": "/home/ai5377/harness2/research_pilots/phase7/traces/1d1374549ab8594fe30e3638/b573262adab8430f8c2c9069cf27bd3f.events.jsonl",
+  "usage_events": [
+    {
+      "tokens": {
+        "total": 10298,
+        "input": 10257,
+        "output": 41,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost_usd": 0
+    },
+    {
+      "tokens": {
+        "total": 13680,
+        "input": 13538,
+        "output": 142,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost_usd": 0
+    }
+  ],
+  "tool_events": [
+    {
+      "call_id": "prt_1f803c918001DftHTRV7QXHWGc",
+      "tool": "read",
+      "status": "completed",
+      "input": "{\"filePath\": \"$WORKSPACE/MISSION.md\"}",
+      "had_output": true,
+      "output_chars": 12104,
+      "error": null
+    }
+  ],
+  "exit_code": 0,
+  "wall_s": 7.224
+}

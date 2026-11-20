@@ -33,6 +33,8 @@ harness2-check = "harness2.cli.check:main"
 harness2-demo = "harness2.cli.demo:main"
 harness2-bridge = "harness2.cli.bridge:main"
 harness2-models = "harness2.cli.models:main"
+harness2-gpu = "harness2.local.cli:gpu_main"
+harness2-qwen = "harness2.local.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["harness2*"]

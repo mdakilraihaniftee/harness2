@@ -1,0 +1,54 @@
+{
+  "created": 1795162338.722725,
+  "resumes": 0,
+  "tasks": {
+    "phase7b-cite-001": {
+      "status": "done",
+      "attempts": 1,
+      "started": 1795162338.7245996,
+      "history": [
+        {
+          "ts": 1795162338.7246048,
+          "status": "running"
+        },
+        {
+          "ts": 1795162383.4730575,
+          "status": "done"
+        }
+      ],
+      "finished": 1795162383.4730365,
+      "result": {
+        "rc": 2,
+        "lines": [
+          "[CITE_V0] valid=True decision=EDIT_OR_MERGE selected=A_PLUS_B utility=1.0 failure=NONE tools=8 wall=16.16s",
+          "[CITE_V1] valid=False decision=OPERATIONAL_FAILURE selected=BASE_UNCHANGED utility=0.0 failure=MODEL_PROTOCOL_FAILURE tools=1 wall=7.32s",
+          "[CITE_V2] valid=True decision=EDIT_OR_MERGE selected=A_PLUS_B utility=1.0 failure=NONE tools=15 wall=20.98s"
+        ]
+      }
+    },
+    "phase7b-cite-002": {
+      "status": "done",
+      "attempts": 1,
+      "started": 1795162383.4765973,
+      "history": [
+        {
+          "ts": 1795162383.4766104,
+          "status": "running"
+        },
+        {
+          "ts": 1795162425.9359746,
+          "status": "done"
+        }
+      ],
+      "finished": 1795162425.935957,
+      "result": {
+        "rc": 0,
+        "lines": [
+          "[CITE_V0] valid=True decision=EDIT_OR_MERGE selected=A_PLUS_B utility=1.0 failure=NONE tools=8 wall=14.14s",
+          "[CITE_V1] valid=True decision=EDIT_OR_MERGE selected=A_PLUS_B utility=1.0 failure=NONE tools=7 wall=12.97s",
+          "[CITE_V2] valid=True decision=EDIT_OR_MERGE selected=A_PLUS_B utility=1.0 failure=NONE tools=10 wall=15.05s"
+        ]
+      }
+    }
+  }
+}
