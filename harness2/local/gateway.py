@@ -119,6 +119,7 @@ class Gateway:
     def stats(self) -> dict:
         return {
             "served_model": self.served_name,
+            "max_concurrent_requests": self.max_requests,
             "revision": self.revision,
             "counts": dict(self.counts),
             "inflight_tokens": self.inflight_tokens,

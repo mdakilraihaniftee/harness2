@@ -72,6 +72,10 @@ def main() -> int:
         oc_config = sandbox_opencode_config(os.environ.get("OPENCODE_CONFIG_CONTENT"))
     except ValueError as exc:
         parser.exit(1, f"BLOCKED: {exc}\n")
+    if os.environ.get("MATEH_BOUNDARY_DIR"):
+        parsed_config = json.loads(oc_config)
+        parsed_config.setdefault("tools", {})["task"] = False
+        oc_config = json.dumps(parsed_config)
     bwrap = shutil.which("bwrap")
     if not bwrap:
         parser.exit(1, "BLOCKED: bubblewrap (bwrap) is required for local-only agent sandboxing.\n")
@@ -117,6 +121,30 @@ def main() -> int:
             env[key] = os.environ[key]
     for k, v in env.items():
         cmd += ["--setenv", k, v]
+    # MATE-H opt-in: raw boundary records live outside the editable agent workspace.
+    boundary = os.environ.get("MATEH_BOUNDARY_DIR")
+    if boundary:
+        boundary_path = Path(boundary).resolve(strict=True)
+        if not boundary_path.is_relative_to(root / "research_pilots" / "mateh" / "results"):
+            parser.error("MATEH_BOUNDARY_DIR must be in private MATE-H results")
+        cmd += ["--bind", str(boundary_path), "/run/mateh-boundary",
+                "--setenv", "MATEH_BOUNDARY_DIR", "/run/mateh-boundary"]
+        if (workspace / "output").is_dir():
+            cmd += ["--ro-bind", str(workspace / "output"), "/run/mateh-artifacts",
+                    "--setenv", "MATEH_ARTIFACT_DIR", "/run/mateh-artifacts"]
+    # Document tools are opt-in and mounted without benchmark tasks or grading criteria.
+    if os.environ.get("MATEH_DOCUMENT_TOOLS") == "1":
+        lab_venv = root / "dependencies" / "harvey-labs" / ".venv"
+        lab_cfg = lab_venv / "pyvenv.cfg"
+        if lab_cfg.is_file():
+            cmd += ["--ro-bind", str(lab_venv), str(lab_venv)]
+            for line in lab_cfg.read_text().splitlines():
+                if line.split("=", 1)[0].strip() == "home":
+                    base = Path(line.split("=", 1)[1].strip()).parent
+                    for p in dict.fromkeys((base, base.resolve())):
+                        if p.exists():
+                            cmd += ["--ro-bind", str(p), str(p)]
+            cmd += ["--setenv", "PATH", f"{lab_venv}/bin:{env['PATH']}"]
     py = str(root / ".venv" / "bin" / "python")
     script = (
         f'{py} -I {relay} {RELAY_PORT} {IN_SANDBOX_SOCKET} /tmp/relay.ready & '
